@@ -12,5 +12,7 @@ PY
 )
 [ -e $B/chromium-$NEW ] || ln -s $OLD $B/chromium-$NEW
 mkdir -p $B/chromium_headless_shell-$NEW/chrome-headless-shell-linux64
-ln -sf $OLDH/chrome-linux/headless_shell $B/chromium_headless_shell-$NEW/chrome-headless-shell-linux64/chrome-headless-shell
+# the headless shell sits in chrome-linux/headless_shell in older builds, chrome-headless-shell-linux64/ in newer ones
+HS=$OLDH/chrome-headless-shell-linux64/chrome-headless-shell; [ -e $HS ] || HS=$OLDH/chrome-linux/headless_shell
+[ "$OLDH" = "$B/chromium_headless_shell-$NEW" ] || ln -sf $HS $B/chromium_headless_shell-$NEW/chrome-headless-shell-linux64/chrome-headless-shell
 echo "linked chromium $NEW -> $(basename $OLD)"
